@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fitra AI — توقّع تقدّمك في القوة</title>
+<meta name="claude:search" content="موقع Fitra AI التفاعلي لتتبّع تقدّم القوة: يربط جهاز التمرين، فيسجّل مجموعتك الأولى كخط أساس ثم يلتقط بياناتك تلقائيًا كل أسبوع. يقدّر القوة في تمارين الأوزان: تسجّل أوزانك وتكراراتك فيقدّر الموقع أقصى حمل لمرة واحدة، ويتوقع تقدّمك في الأسابيع الثمانية القادمة برسم بياني ونطاق ثقة، ويحسب متى تبلغ هدفك، ويوصي بأفضل طريقة لزيادة الحمل مثل الزيادة الخطية أو التدرّج المزدوج أو الموجي أو حسب الجهد، ويقترح حمل الجلسة القادمة.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;600;700&display=swap">
+<style>
+:root{--bg:#070b10;--sf:#0e141b;--sf2:#121a23;--ink:#f1f6fa;--mut:#9eacbb;--line:#1f2b37;--ai:#55f0b0;--aiT:#0f2a24;--ok:#55f0b0;--warn:#ffb454;--bad:#ff7b7b;--onai:#04241a;--gold:#ffb454;--fc:#b9ffe5;--sh:0 10px 30px rgba(0,0,0,.45);color-scheme:dark;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.85 "IBM Plex Sans Arabic",Tahoma,sans-serif}
+button,input{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline:3px solid var(--ai);outline-offset:2px}
+h1,h2,h3{margin:0;line-height:1.3}
+.band{background:radial-gradient(ellipse at 85% -20%,rgba(85,240,176,.22),transparent 55%),linear-gradient(180deg,#0b1a18,var(--bg));padding-top:env(safe-area-inset-top,0px);border-bottom:1px solid var(--line)}
+.top{padding:40px 22px 56px;max-width:1160px;margin:auto}
+.top h1{font-size:clamp(40px,6vw,66px);font-weight:700;letter-spacing:0;color:#fff}
+.top p{margin:10px 0 0;color:var(--mut);max-width:58ch;font-size:18px}
+.app{max-width:1160px;margin:-26px auto 0;padding:0 22px 64px;display:grid;grid-template-columns:290px 1fr;gap:20px;align-items:start;position:relative}
+@media(max-width:900px){.app{grid-template-columns:1fr}}
+.card{background:linear-gradient(180deg,var(--sf2),var(--sf));border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:var(--sh)}
+.side{display:grid;gap:16px;position:sticky;top:14px}@media(max-width:900px){.side{position:static}}
+.card h3{font-size:17px;font-weight:600;margin-bottom:10px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{flex:1;min-width:76px;background:var(--sf);border:1px solid var(--line);border-radius:13px;padding:8px;font-size:14px;font-weight:500;color:var(--ink)}
+.seg button:hover{border-color:var(--ai)}
+.seg button[aria-pressed=true]{background:var(--aiT);color:var(--ai);border-color:var(--ai);font-weight:700}
+label{display:block;font-size:14px;color:var(--mut);margin:14px 0 4px;font-weight:500}
+input[type=number]{width:100%;background:var(--sf);border:1px solid var(--line);border-radius:13px;padding:9px 12px;font-weight:700;color:var(--ai);font-size:18px}
+.main{display:grid;gap:16px;min-width:0}
+.kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}
+.k{background:linear-gradient(180deg,var(--sf2),var(--sf));border:1px solid var(--line);border-radius:20px;padding:14px 18px;box-shadow:var(--sh);text-align:center}
+.k small{color:var(--mut);font-size:13.5px;display:block;font-weight:500}.k b{font-size:30px;font-weight:700;display:block;line-height:1.35;color:var(--ai)}
+.k span{font-size:13px;color:var(--mut)}
+.k.ai{background:linear-gradient(180deg,#123a30,var(--aiT));border-color:#1d5a49}.k.ai b{color:#7dffc6}
+.hd{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:8px}
+.hd h2{font-size:22px;font-weight:700}.badge{font-size:13px;background:var(--aiT);color:var(--ai);border:1px solid #1d5a49;border-radius:99px;padding:2px 14px;font-weight:600}
+.leg{display:flex;gap:18px;flex-wrap:wrap;font-size:13.5px;color:var(--mut);margin:4px 0 10px}
+.leg i{display:inline-block;width:20px;height:4px;border-radius:2px;vertical-align:middle;margin-inline-end:7px}
+.cv{position:relative;direction:ltr;background:#0a1016;border:1px solid var(--line);border-radius:18px;padding:8px 6px 2px}.cv svg{width:100%;height:auto;display:block;touch-action:pan-y}
+.tip{position:absolute;pointer-events:none;background:#f1f6fa;color:#07110e;font-size:13px;font-weight:600;padding:4px 12px;border-radius:9px;white-space:nowrap;transform:translate(-50%,-125%);opacity:0;transition:opacity .1s;direction:rtl}
+svg text{font-family:inherit;fill:var(--mut);font-size:12px}
+.rec{background:linear-gradient(180deg,#0f2a24,var(--sf));border:1px solid #1d5a49;text-align:center}
+.rec h2{font-size:34px;color:var(--ai);font-weight:700}
+.why{margin:12px auto 0;padding:0;list-style:none;display:grid;gap:6px;text-align:start;max-width:640px}
+.why li{padding-inline-start:22px;position:relative;color:var(--ink)}.why li:before{content:"";position:absolute;inset-inline-start:0;top:.7em;width:9px;height:9px;border-radius:50%;background:var(--ai)}
+.next{margin-top:18px;background:linear-gradient(135deg,#6bf5bd,#3fe3a0);color:var(--onai);border-radius:16px;padding:16px 20px}
+.next .fine{color:var(--onai);opacity:.8}.next b{font-size:26px;font-weight:700}
+.ml{display:grid;gap:10px;margin-top:16px}
+.mr{display:grid;grid-template-columns:140px 1fr 64px;gap:12px;align-items:center;font-size:14.5px}
+.mr .tr{height:14px;background:#0a1016;border-radius:99px;overflow:hidden;direction:ltr;border:1px solid var(--line)}
+.mr .tr i{display:block;height:100%;background:#2a3846;border-radius:99px}.mr.top .tr i{background:linear-gradient(90deg,#3fe3a0,#7dffc6)}.mr.top{font-weight:700;color:var(--ai)}
+.mr em{font-style:normal;text-align:end;direction:ltr;font-weight:600}
+.fine{font-size:13.5px;color:var(--mut)}
+.dv{background:radial-gradient(ellipse at 50% -30%,rgba(85,240,176,.16),transparent 60%),linear-gradient(180deg,var(--sf2),var(--sf))}
+.dv b{color:#fff}
+.dh{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.dot{display:inline-block;width:11px;height:11px;border-radius:50%;background:var(--ai);box-shadow:0 0 0 4px rgba(85,240,176,.2);margin-inline-end:9px}
+.wt2{display:flex;align-items:center;gap:12px;background:var(--sf);border:1px solid var(--line);border-radius:18px;padding:8px 12px}.wt2 b{font-size:30px;min-width:5.2ch;text-align:center;color:var(--ai);font-weight:700}
+.pm{width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:#16212b;color:#fff;font-size:21px}
+.pm:hover:not(:disabled){border-color:var(--ai)}
+.pm:disabled,.btn:disabled{opacity:.4;cursor:default}
+.vb{display:flex;align-items:flex-end;gap:5px;height:76px;direction:ltr;margin:14px 0 6px;border-bottom:1px solid var(--line)}
+.vb i{flex:1;max-width:38px;background:var(--ai);border-radius:5px 5px 0 0;height:4px}.vb i.s{background:var(--gold)}
+.dv .ac{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.btn{border:0;border-radius:15px;padding:12px 18px;font-weight:700;background:linear-gradient(135deg,#6bf5bd,#3fe3a0);color:var(--onai)}
+.dv .btn{flex:1;min-width:160px}.btn:hover:not(:disabled){filter:brightness(1.08)}
+.dv .btn.o{background:var(--sf);color:var(--ink);border:1px solid var(--line);font-weight:500}.dv .btn.o:hover:not(:disabled){border-color:var(--ai)}
+.mt{height:10px;background:#0a1016;border:1px solid var(--line);border-radius:99px;overflow:hidden;direction:ltr;margin:10px 0 4px}.mt i{display:block;height:100%;background:linear-gradient(90deg,#3fe3a0,#7dffc6);transition:width .3s;border-radius:99px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="band"><div class="top"><h1 dir="ltr" style="text-align:right">Fitra <span style="color:var(--ai)">AI</span></h1><p>يلتقط الجهاز بياناتك منذ أول مجموعة، ثم يتتبّع تقدّمك تلقائيًا، فيتوقّع الذكاء الاصطناعي قوتك ويوصي بأفضل طريقة لزيادة الحمل ويقترح جلستك التالية.</p></div></div>
+
+<div class="app">
+<aside class="side">
+<div class="card"><h3>التمرين</h3><div class="seg" id="ex"></div>
+<h3 style="margin-top:16px">مستواك</h3><div class="seg" id="lv"><button data-v="b" aria-pressed="false">مبتدئ</button><button data-v="i" aria-pressed="true">متوسط</button><button data-v="a" aria-pressed="false">متقدّم</button></div>
+<label for="goal">هدفك: أقصى حمل لمرة واحدة (كجم)</label><input type="number" id="goal" min="1" step="0.5"></div>
+</aside>
+
+<div class="main">
+<div class="card dv" id="dv"></div>
+<div class="kp" id="kp"></div>
+
+<div class="card" id="c1c"><div class="hd"><h2>توقّع قوتك خلال ٨ أسابيع</h2><span class="badge">توقّع الذكاء الاصطناعي</span></div>
+<div class="leg"><span><i style="background:var(--ai)"></i>سجلّك الفعلي</span><span><i style="background:var(--fc)"></i>التوقّع</span><span><i style="background:var(--ai);opacity:.25;height:10px"></i>نطاق الثقة التقريبي</span><span><i style="background:var(--gold)"></i>هدفك</span></div>
+<div class="cv" id="c1"></div><p class="fine" style="margin:6px 0 0">القوة هنا هي أقصى حمل مقدَّر لمرة واحدة، محسوب من وزنك وتكراراتك بمعادلة إبلي. مرّر على الرسم لترى القيم.</p></div>
+
+<div class="card rec" id="rec"></div>
+
+<div class="card" id="c2c"><div class="hd"><h2>مقارنة طرق التقدّم</h2><span class="badge">إسقاط تقديري لـ ٨ أسابيع</span></div>
+<div class="leg" id="leg2"></div><div class="cv" id="c2"></div>
+<div class="ml" id="ml"></div>
+<p class="fine" style="margin-top:12px">معدلات الطرق افتراضات مبسّطة حسب مستواك وحالة سجلّك، وليست نتائج دراسة. التوقّع تقدير إحصائي وقد يختلف عن واقعك. استشر مدرّبًا مؤهلًا عند الإصابة أو الألم.</p></div>
+</div></div>
+
+<script>
+(function(){
+var $=function(s){return document.querySelector(s)};
+var DEF={
+bench:{n:'ضغط الصدر',inc:2.5,s:[[60,8],[60,9],[62.5,8],[62.5,9],[65,8],[65,8],[67.5,7],[67.5,8]]},
+squat:{n:'القرفصاء',inc:5,s:[[80,8],[85,8],[90,7],[90,8],[92.5,7],[92.5,7],[92.5,7],[92.5,6]]},
+pull:{n:'السحب العلوي',inc:2.5,s:[[50,10],[55,8],[52.5,10],[55,9],[57.5,8],[55,10],[60,7],[57.5,9]]}};
+var D={},ex='bench',lv='i',goal={},conn=false,busy=false,recW=null,seed=7,TICK=280,T0={bench:76,squat:102,pull:74},T=JSON.parse(JSON.stringify(T0)),DW0={bench:60,squat:80,pull:50},DW=JSON.parse(JSON.stringify(DW0));
+Object.keys(DEF).forEach(function(k){D[k]={n:DEF[k].n,inc:DEF[k].inc,s:[],v:[]}});
+function rnd(){seed=(seed*9301+49297)%233280;return seed/233280}
+function avg(a){return a.reduce(function(x,y){return x+y},0)/a.length}
+var e1=function(w,r){return w*(1+r/30)},r25=function(x){return Math.round(x/2.5)*2.5},f1=function(x){return x.toFixed(1)};
+function reg(xs,ys){var n=xs.length,mx=xs.reduce(function(a,b){return a+b})/n,my=ys.reduce(function(a,b){return a+b})/n,sxx=0,sxy=0;
+ xs.forEach(function(x,i){sxx+=(x-mx)*(x-mx);sxy+=(x-mx)*(ys[i]-my)});var b=sxy/sxx,a=my-b*mx,ss=0;
+ xs.forEach(function(x,i){var e=ys[i]-(a+b*x);ss+=e*e});return{a:a,b:b,sd:Math.sqrt(ss/Math.max(1,n-2))}}
+function analyze(){
+ var s=D[ex].s,n=s.length,xs=s.map(function(_,i){return i+1}),ys=s.map(function(p){return e1(p[0],p[1])}),R=n>=3?reg(xs,ys):{a:ys[n-1],b:0,sd:0},cur=ys[n-1];
+ var k=Math.min(4,n),R4=n>=3?reg(xs.slice(-k),ys.slice(-k)):{b:0},mxv=Math.max.apply(null,ys);
+ var plateau=n>=4&&R4.b/cur<.004,decl=plateau&&cur<mxv*.99,noisy=R.sd/cur>.025;
+ return{s:s,n:n,xs:xs,ys:ys,R:R,cur:cur,R4:R4,plateau:plateau,decl:decl,noisy:noisy,sd:Math.max(1.5,R.sd)}}
+var RATE={b:{lin:.02,dbl:.015,wav:.012,rpe:.012},i:{lin:.004,dbl:.007,wav:.008,rpe:.007},a:{lin:.001,dbl:.003,wav:.005,rpe:.005}};
+var NAME={lin:'الزيادة الخطية',dbl:'التدرّج المزدوج',wav:'الموجي',rpe:'حسب الجهد (RPE)'};
+var COL={lin:'#ffb454',dbl:'#5cc8ff',wav:'#c791ff',rpe:'#55f0b0'};
+function rates(A){var r=JSON.parse(JSON.stringify(RATE[lv]));
+ if(A.plateau){r.lin*=.3;r.dbl*=.8;r.wav*=1.2;r.rpe*=1.1}
+ if(A.noisy){r.lin*=.8;r.rpe*=1.15;r.dbl*=1.05}return r}
+function nice(a,b){return Math.max(0,Math.round(a*10)/10)+''}
+/* chart helpers */
+function chart(el,o){var W=720,H=o.h||330,L=44,Rr=14,T=14,B=34,x=function(v){return L+(v-o.x0)/(o.x1-o.x0)*(W-L-Rr)},y=function(v){return T+(o.y1-v)/(o.y1-o.y0)*(H-T-B)};
+ var g='',i,t=(o.y1-o.y0)/4;
+ for(i=0;i<=4;i++){var v=o.y0+t*i;g+='<line x1="'+L+'" x2="'+(W-Rr)+'" y1="'+y(v)+'" y2="'+y(v)+'" stroke="var(--line)" stroke-width="1"/><text x="'+(L-6)+'" y="'+(y(v)+4)+'" text-anchor="end">'+Math.round(v)+'</text>'}
+ for(i=o.x0;i<=o.x1;i+=o.xs||1)g+='<text x="'+x(i)+'" y="'+(H-12)+'" text-anchor="middle">'+i+'</text>';
+ g+='<text x="'+(W/2)+'" y="'+(H-0)+'" text-anchor="middle">الأسبوع</text>';
+ o.draw(g,x,y,function(s){g+=s});
+ return{x:x,y:y,W:W,H:H,html:function(){return g}}}
+function mount(el,build){var c=build;el.innerHTML='<svg viewBox="0 0 '+c.W+' '+c.H+'" role="img" aria-label="رسم بياني">'+c.html()+'<g id="hov"></g></svg><div class="tip"></div>'}
+function tg(n){$('#kp').style.display=n?'':'none';$('#rec').style.display=n?'':'none';$('#c1c').style.display=n>=3?'':'none';$('#c2c').style.display=n>=3?'':'none'}
+function main(){
+ var n0=D[ex].s.length;tg(n0);if(!n0){dev();return}
+ var A=analyze(),R=A.R,n=A.n,E=n+8,cur=A.cur,fut=[],i;
+ for(i=1;i<=8;i++){var xx=n+i,m=R.a+R.b*xx,bd=1.64*A.sd*(1+.15*i);fut.push({x:xx,m:m,lo:m-bd,hi:m+bd})}
+ var gl=goal[ex]||Math.round(cur*1.1/2.5)*2.5;if(!goal[ex]){goal[ex]=gl;$('#goal').value=gl}else $('#goal').value=gl;
+ var ymin=Math.floor(Math.min.apply(null,A.ys.concat(fut.map(function(f){return f.lo})))*.97/5)*5,ymax=Math.ceil(Math.max.apply(null,fut.map(function(f){return f.hi}).concat([gl,cur]))*1.02/5)*5;
+ var wg=R.b>.05?(gl-R.a)/R.b-n:null,wk=wg>0?Math.ceil(wg):0,wgt=cur>=gl?'تحقّق الهدف':wg===null||wg<0?'غير متوقّع':wg>52?'أكثر من سنة':wk<=1?'بعد أسبوع':wk===2?'بعد أسبوعين':'بعد '+wk+(wk<=10?' أسابيع':' أسبوعًا');
+ var last=fut[7];
+ var st=A.decl?['تراجع',' bad']:A.plateau?['ثبات','warn']:['تحسّن','ok'];
+ $('#kp').innerHTML='<div class="k"><small>قوتك الحالية (مقدَّرة)</small><b>'+f1(cur)+' كجم</b><span>آخر أسبوع في السجل</span></div>'+
+ '<div class="k"><small>معدل التقدّم</small><b style="color:var(--'+(R.b>0?'ok':'warn')+')">'+(R.b>=0?'+':'')+f1(R.b)+' كجم/أسبوع</b><span>اتجاه الأسابيع كلها</span></div>'+
+ '<div class="k ai"><small>توقّع بعد ٨ أسابيع</small><b>'+Math.round(last.m)+' كجم</b><span>بين '+Math.round(last.lo)+' و '+Math.round(last.hi)+'</span></div>'+
+ '<div class="k ai"><small>بلوغ هدف '+gl+' كجم</small><b>'+wgt+'</b><span>حسب الاتجاه الحالي</span></div>'+
+ '<div class="k"><small>حالة آخر ٤ أسابيع</small><b style="color:var(--'+st[1].trim()+')">'+st[0]+'</b><span>'+(A.noisy?'أداء متذبذب بين الأسابيع':'أداء مستقر نسبيًا')+'</span></div>';
+ if(n<3)$('#kp').innerHTML='<div class="k"><small>قوتك الحالية (مقدَّرة)</small><b>'+f1(cur)+' كجم</b><span>خط الأساس من الجهاز</span></div><div class="k ai"><small>تفعيل التوقّع</small><b>'+n+' / 3</b><span>أسابيع مسجّلة</span></div>';
+ /* chart 1 */
+ var c=chart(0,{x0:1,x1:E,y0:ymin,y1:ymax,draw:function(g,x,y,add){
+  var up=fut.map(function(f){return x(f.x)+','+y(f.hi)}),dn=fut.slice().reverse().map(function(f){return x(f.x)+','+y(f.lo)});
+  add('<defs><linearGradient id="ag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#55f0b0" stop-opacity=".32"/><stop offset="1" stop-color="#55f0b0" stop-opacity="0"/></linearGradient></defs><polygon points="'+x(1)+','+y(ymin)+' '+A.ys.map(function(v,i){return x(i+1)+','+y(v)}).join(' ')+' '+x(n)+','+y(ymin)+'" fill="url(#ag)"/>');
+  add('<polygon points="'+x(n)+','+y(cur)+' '+up.join(' ')+' '+dn.join(' ')+'" fill="var(--ai)" opacity=".18"/>');
+  add('<line x1="44" x2="706" y1="'+y(gl)+'" y2="'+y(gl)+'" stroke="var(--gold)" stroke-dasharray="6 4" stroke-width="2"/><text x="700" y="'+(y(gl)-6)+'" text-anchor="end" style="fill:var(--gold)">الهدف '+gl+'</text>');
+  add('<line x1="'+x(1)+'" y1="'+y(R.a+R.b)+'" x2="'+x(n)+'" y2="'+y(R.a+R.b*n)+'" stroke="var(--mut)" stroke-dasharray="3 4" opacity=".7"/>');
+  add('<polyline points="'+x(n)+','+y(R.a+R.b*n)+' '+fut.map(function(f){return x(f.x)+','+y(f.m)}).join(' ')+'" fill="none" stroke="var(--fc)" stroke-width="3.5" stroke-dasharray="8 5"/>');
+  add('<polyline points="'+A.ys.map(function(v,i){return x(i+1)+','+y(v)}).join(' ')+'" fill="none" stroke="var(--ai)" stroke-width="3"/>');
+  A.ys.forEach(function(v,i){add('<circle cx="'+x(i+1)+'" cy="'+y(v)+'" r="4.5" fill="var(--ai)"/>')});
+  fut.forEach(function(f){add('<circle cx="'+x(f.x)+'" cy="'+y(f.m)+'" r="3" fill="var(--fc)"/>')});
+  if(wg!==null&&wg>0&&n+wg<=E)add('<circle cx="'+x(n+wg)+'" cy="'+y(gl)+'" r="7" fill="var(--gold)" stroke="var(--sf)" stroke-width="2"/>')}});
+ var el=$('#c1');mount(el,c);
+ var pts=A.ys.map(function(v,i){return{x:i+1,t:'الأسبوع '+(i+1)+': '+f1(v)+' كجم ('+A.s[i][0]+'×'+A.s[i][1]+')',y:v}}).concat(fut.map(function(f){return{x:f.x,t:'توقّع الأسبوع '+f.x+': '+Math.round(f.m)+' كجم ('+Math.round(f.lo)+'–'+Math.round(f.hi)+')',y:f.m}}));
+ hover(el,pts,c);
+ /* recommendation */
+ var r=rates(A),ids=['lin','dbl','wav','rpe'],proj={};ids.forEach(function(k){proj[k]=cur*Math.pow(1+r[k],8)-cur});
+ var best=ids.slice().sort(function(a,b){return proj[b]-proj[a]})[0];if(n<3)best='rpe';var ls=A.s[n-1],inc=D[ex].inc,nx,nm=NAME[best],rs=[];
+ if(best==='lin'){recW=ls[0]+inc;nx=(ls[0]+inc)+' كجم × '+ls[1]+' تكرارًا';rs.push('كمبتدئ يتحمّل جسمك زيادة ثابتة كل جلسة: +'+inc+' كجم.')}
+ else if(best==='dbl'){var top=10;recW=ls[1]>=top?ls[0]+inc:ls[0];nx=ls[1]>=top?(ls[0]+inc)+' كجم × 6 تكرارات (نطاق 6–10)':ls[0]+' كجم × '+(ls[1]+1)+' تكرارًا (حتى 10 ثم تزيد الوزن)';rs.push('زد التكرارات أولًا ضمن نطاق 6–10، وعند بلوغ 10 زد الوزن وارجع إلى 6.')}
+ else if(best==='wav'){var ph=n%3,pc=[.75,.8,.85][ph],rp=[8,6,4][ph];recW=r25(pc*cur);nx=r25(pc*cur)+' كجم × '+rp+' تكرارات (موجة '+(ph+1)+' من 3)';rs.push('تدوّر الشدّة في موجة من ٣ أسابيع (75% ثم 80% ثم 85% من قوتك المقدَّرة) '+(A.plateau?'لتكسر الثبات.':'لتحافظ على حافز التقدّم.'))}
+ else{var tr=6;recW=r25(cur/(1+(tr+2)/30));nx=r25(cur/(1+(tr+2)/30))+' كجم × '+tr+' تكرارات مع إبقاء تكرارين في الاحتياط';rs.push('تختار الوزن حسب جهدك الفعلي كل يوم، فتتفادى القفز الزائد عند التعب.')}
+ if(A.plateau)rs.push('آخر ٤ أسابيع شبه ثابتة، فالطرق التي تغيّر الحافز (الموجي وحسب الجهد) تُقدَّر أفضل من الزيادة الثابتة.');
+ if(A.noisy)rs.push('أداؤك يتذبذب من أسبوع لآخر، والتعديل حسب الجهد يلائم هذا النمط.');
+ if(n<3)rs.push('ما زال Fitra AI يجمع بياناتك: يبدأ التوقّع بعد ٣ أسابيع مسجّلة، وهذه توصية أولية من خط الأساس الذي سجّله الجهاز.');else if(!A.plateau&&!A.noisy)rs.push('سجلّك يسير بثبات، فلا داعي لتعقيد الخطة.');
+ var vv=D[ex].v[n-1];if(vv&&vv.length>=6){var vr=avg(vv.slice(-3))/avg(vv.slice(0,3));rs.push('التقط الجهاز سرعة التكرارات: آخر ٣ تكرارات في مجموعتك الأخيرة بسرعة '+Math.round(vr*100)+'% من أول ٣'+(vr<.72?'، وهذا تعب واضح، فلا تقفز في الوزن.':vr>=.9?'، أي أن الحمل كان مريحًا.':'.'))}
+ if(n>=3)rs.push('عند مستواك ('+({b:'مبتدئ',i:'متوسط',a:'متقدّم'})[lv]+') يُقدَّر أن تضيف نحو '+f1(proj[best])+' كجم خلال ٨ أسابيع بهذه الطريقة.');
+ var dl=A.decl?'<div class="next" style="background:transparent;border:1px dashed var(--warn);margin-top:10px"><b style="font-size:17px;color:var(--warn)">تنبيه تراجع</b><div class="fine" style="margin-top:2px">قوتك تراجعت عن أعلى مستوى. جرّب أسبوع تفريغ: '+r25(ls[0]*.6)+' كجم لنصف عدد المجموعات المعتاد، ثم تابع بالطريقة الموصى بها.</div></div>':'';
+ $('#rec').innerHTML='<div class="fine" style="margin:0">أفضل طريقة تقدّم لك الآن</div><h2>'+nm+'</h2><ul class="why">'+rs.map(function(t){return '<li>'+t+'</li>'}).join('')+'</ul><div class="next"><div class="fine" style="margin:0">جلستك القادمة في '+D[ex].n+'</div><b>'+nx+'</b></div>'+dl;
+ /* method comparison */
+ var mx=Math.max.apply(null,ids.map(function(k){return proj[k]})),all=ids.map(function(k){return cur*Math.pow(1+r[k],8)});
+ var y0=Math.floor(cur*.98/5)*5,y1=Math.ceil(Math.max.apply(null,all)*1.01/5)*5||y0+5;if(y1<=y0)y1=y0+5;
+ var c2=chart(0,{h:260,x0:0,x1:8,y0:y0,y1:y1,draw:function(g,x,y,add){ids.forEach(function(k){var p=[];for(var h=0;h<=8;h++)p.push(x(h)+','+y(cur*Math.pow(1+r[k],h)));
+  add('<polyline points="'+p.join(' ')+'" fill="none" stroke="'+COL[k]+'" stroke-width="'+(k===best?4:2)+'" opacity="'+(k===best?1:.65)+'"/>')})}});
+ var el2=$('#c2');mount(el2,c2);
+ var p2=[];for(var h=0;h<=8;h++){p2.push({x:h,y:cur*Math.pow(1+r[best],h),t:'بعد '+h+' أسابيع ('+nm+'): '+Math.round(cur*Math.pow(1+r[best],h))+' كجم'})}hover(el2,p2,c2);
+ $('#leg2').innerHTML=ids.map(function(k){return '<span><i style="background:'+COL[k]+';height:'+(k===best?5:3)+'px"></i>'+NAME[k]+'</span>'}).join('');
+ $('#ml').innerHTML=ids.slice().sort(function(a,b){return proj[b]-proj[a]}).map(function(k){return '<div class="mr'+(k===best?' top':'')+'"><span>'+NAME[k]+(k===best?' ★':'')+'</span><div class="tr"><i style="width:'+Math.max(4,proj[k]/mx*100)+'%"></i></div><em>+'+f1(proj[k])+'</em></div>'}).join('');dev()}
+function hover(el,pts,c){var svg=el.querySelector('svg'),tip=el.querySelector('.tip'),hv=svg.querySelector('#hov');
+ function mv(e){var rc=svg.getBoundingClientRect(),vx=(e.clientX-rc.left)/rc.width*c.W,b=null,d=1e9;
+  pts.forEach(function(p){var dd=Math.abs(c.x(p.x)-vx);if(dd<d){d=dd;b=p}});if(!b)return;
+  var px=c.x(b.x),py=c.y(b.y);hv.innerHTML='<line x1="'+px+'" x2="'+px+'" y1="14" y2="'+(c.H-34)+'" stroke="var(--mut)" opacity=".5"/><circle cx="'+px+'" cy="'+py+'" r="6" fill="none" stroke="var(--ai)" stroke-width="2.5"/>';
+  tip.textContent=b.t;tip.style.left=(px/c.W*100)+'%';tip.style.top=(py/c.H*rc.height)+'px';tip.style.opacity=1}
+ svg.addEventListener('pointermove',mv);svg.addEventListener('pointerleave',function(){tip.style.opacity=0;hv.innerHTML=''})}
+/* controls */
+$('#ex').innerHTML=Object.keys(DEF).map(function(k){return '<button data-k="'+k+'" aria-pressed="'+(k===ex)+'">'+DEF[k].n+'</button>'}).join('');
+$('#ex').addEventListener('click',function(e){var k=e.target.dataset.k;if(!k)return;ex=k;[].forEach.call(this.children,function(b){b.setAttribute('aria-pressed',b.dataset.k===k)});recW=null;main()});
+$('#lv').addEventListener('click',function(e){var v=e.target.dataset.v;if(!v)return;lv=v;[].forEach.call(this.children,function(b){b.setAttribute('aria-pressed',b.dataset.v===v)});main()});
+$('#goal').addEventListener('change',function(){var v=parseFloat(this.value);if(v>0)goal[ex]=v;main()});
+function dev(){var s=D[ex].s,n=s.length,v=D[ex].v[n-1],h='';
+ if(!conn){h='<div class="dh"><div><b>اربط جهاز Fitra AI</b><div class="fine" style="max-width:56ch">عند أول استخدام يسجّل الجهاز مجموعتك الأولى ويحفظها كخط أساس، ثم يلتقط بياناتك تلقائيًا ويتتبّع تقدّمك ويولّد التوصيات بدل الإدخال اليدوي.</div></div><div class="ac" style="margin:0"><button class="btn" data-a="conn"'+(busy?' disabled':'')+'>'+(busy?'جارٍ البحث عن الجهاز…':'اربط الجهاز')+'</button><button class="btn o" data-a="demo">جرّب بيانات تجريبية</button></div></div>'}
+ else{var wk=n>=30;
+  h='<div class="dh"><div><b><span class="dot"></span>Fitra AI متصل</b><span class="fine"> · '+D[ex].n+'</span></div><div class="wt2"><button class="pm" data-a="dn" aria-label="تخفيض الوزن"'+(busy?' disabled':'')+'>−</button><b>'+f1(DW[ex])+' كجم</b><button class="pm" data-a="up" aria-label="زيادة الوزن"'+(busy?' disabled':'')+'>+</button></div></div>';
+  h+='<p class="fine" style="margin:10px 0 0">'+(busy?'يلتقط الجهاز كل تكرار الآن…':n?'آخر مجموعة سجّلها الجهاز: '+s[n-1][0]+' كجم × '+s[n-1][1]+' تكرارًا':'الجلسة الأولى: اضبط وزنًا تقدر على رفعه نحو 6–10 مرات، ثم ابدأ المعايرة ليحفظ الجهاز خط الأساس.')+'</p>';
+  h+='<div class="vb" id="vb" aria-hidden="true">'+(!busy&&v?v.map(function(x,i){return '<i style="height:'+Math.max(4,x*100)+'%"'+(x<.9&&i>2?' class="s"':'')+'></i>'}).join(''):'')+'</div>';
+  h+='<div class="mt"><i style="width:'+Math.min(100,n/3*100)+'%"></i></div><div class="fine">'+(n<3?'يبدأ التوقّع بعد 3 أسابيع مسجّلة: '+n+' / 3':'التوقّع مفعّل · '+n+' أسابيع مسجّلة')+'</div>';
+  h+='<div class="ac"><button class="btn" data-a="start"'+(busy||wk?' disabled':'')+'>'+(busy?'يسجّل…':n?'ابدأ مجموعة هذا الأسبوع':'ابدأ معايرة الجلسة الأولى')+'</button>';
+  if(n&&recW&&!busy&&Math.abs(recW-DW[ex])>.01)h+='<button class="btn o" data-a="apply">اضبط الجهاز على الوزن الموصى به ('+recW+' كجم)</button>';
+  h+='<button class="btn o" data-a="demo"'+(busy?' disabled':'')+'>بيانات تجريبية</button><button class="btn o" data-a="clr"'+(busy?' disabled':'')+'>مسح بيانات التمرين</button></div>'}
+ $('#dv').innerHTML=h}
+function run(){var e=ex;if(busy||!conn||D[e].s.length>=30)return;var w=DW[e],C=30*(T[e]/w-1),r=Math.max(1,Math.min(12,Math.round(C-1.2+rnd()*1.6-.8))),f=Math.max(.1,Math.min(.6,.6-.1*(C-r))),vs=[],i;
+ for(i=0;i<r;i++)vs.push(1-f*Math.pow(i/Math.max(1,r-1),2.2));
+ busy=true;dev();var box=$('#vb'),k=0,tm=setInterval(function(){var b=document.createElement('i');b.style.height=Math.max(4,vs[k]*100)+'%';if(vs[k]<.9&&k>2)b.className='s';box.appendChild(b);k++;
+  if(k>=r){clearInterval(tm);D[e].s.push([w,r]);D[e].v.push(vs);if(D[e].s.length>1)T[e]*=1+.005+rnd()*.005;busy=false;main()}},TICK)}
+$('#dv').addEventListener('click',function(e){var a=e.target.dataset.a;if(!a||busy)return;
+ if(a==='conn'){busy=true;dev();setTimeout(function(){busy=false;conn=true;main()},1200)}
+ else if(a==='start')run();
+ else if(a==='up'){DW[ex]+=D[ex].inc;dev()}
+ else if(a==='dn'){DW[ex]=Math.max(D[ex].inc,DW[ex]-D[ex].inc);dev()}
+ else if(a==='apply'){DW[ex]=recW;dev()}
+ else if(a==='demo'){var d=DEF[ex].s,l=d[d.length-1];D[ex].s=JSON.parse(JSON.stringify(d));D[ex].v=d.map(function(){return null});T[ex]=e1(l[0],l[1])*1.01;DW[ex]=l[0];conn=true;delete goal[ex];recW=null;main()}
+ else if(a==='clr'){D[ex].s=[];D[ex].v=[];T[ex]=T0[ex];DW[ex]=DW0[ex];delete goal[ex];recW=null;main()}});
+main();
+})();
+</script>
+</body>
+</html>
